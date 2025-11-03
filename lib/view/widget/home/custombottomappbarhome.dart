@@ -22,8 +22,8 @@ class CustomBottomAppbarHome extends StatelessWidget {
                       onPressed: () {
                         controller.changPage(i);
                       },
-                      textbutton: controller.titlebottomappbar[i],
-                      icondata: Icons.home,
+                      textbutton: controller.bottomappbar[i]['title'],
+                      icondata: controller.bottomappbar[i]['icon'],
                       active: controller.currentpage == i ? true : false,
                     );
             }),

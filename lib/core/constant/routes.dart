@@ -14,4 +14,8 @@ class AppRoute {
   static const String items = "/items";
   static const String productdetails = "/productdetails";
   static const String myfavroite = "/myfavroite";
+  //Setting
+  static const String setting = "/setting";
+  //Cart
+  static const String cart = "/cart";
 }

@@ -1,5 +1,6 @@
 import 'package:ecommerce/view/screnn/home.dart';
-import 'package:flutter/widgets.dart';
+import 'package:ecommerce/view/screnn/settings.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 abstract class HomeScrennController extends GetxController {
@@ -19,12 +20,14 @@ class HomeScrennControllerImp extends HomeScrennController {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [Center(child: Text("Profile"))],
     ),
-    Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [Center(child: Text("Favorite"))],
-    ),
+    const Settings(),
   ];
-  List titlebottomappbar = ["54".tr, "55".tr, "56".tr, "57".tr];
+  List bottomappbar = [
+    {"title": "54".tr, "icon": Icons.home},
+    {"title": "57".tr, "icon": Icons.notifications_active_outlined},
+    {"title": "56".tr, "icon": Icons.person_pin_outlined},
+    {"title": "55".tr, "icon": Icons.settings},
+  ];
 
   @override
   changPage(int i) {

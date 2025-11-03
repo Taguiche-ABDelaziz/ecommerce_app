@@ -127,8 +127,22 @@ class MyTranslation extends Translations {
       "57": "Favorite",
       "58": "Notification",
       "59": "Product removed from favorites",
-      "60": "Product added to favorites",
+      "60": "Product add to favorites",
       "61": "Resend verfiy code ",
+      "62": "Disable Notifications",
+      "63": "Address",
+      "64": "About us",
+      "65": "Countact us",
+      "66": "Logout",
+      "67": "My Cart",
+      "68": "You Have {} Items in Your liste",
+      "69": "price",
+      "70": "Shipping",
+      "71": "Total Price",
+      "72": "Product add to Cart",
+      "73": "Product removed from Cart",
+      "74": "Go To Card",
+
     },
   };
 }

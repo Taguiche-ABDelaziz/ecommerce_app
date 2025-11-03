@@ -7,6 +7,7 @@ import 'package:ecommerce/view/screnn/auth/forgetpassword/success_resetpassword.
 import 'package:ecommerce/view/screnn/auth/success_signup.dart';
 import 'package:ecommerce/view/screnn/auth/forgetpassword/verifycode.dart';
 import 'package:ecommerce/view/screnn/auth/verifycodesignup.dart';
+import 'package:ecommerce/view/screnn/cart.dart';
 import 'package:ecommerce/view/screnn/homescrenn.dart';
 import 'package:ecommerce/view/screnn/items.dart';
 import 'package:ecommerce/view/screnn/language.dart';
@@ -14,11 +15,16 @@ import 'package:ecommerce/view/screnn/myfavroite.dart';
 import 'package:ecommerce/view/screnn/onboarding.dart';
 import 'package:ecommerce/view/screnn/auth/login.dart';
 import 'package:ecommerce/view/screnn/productdetails.dart';
+import 'package:ecommerce/view/screnn/settings.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 
 List<GetPage<dynamic>>? routes = [
-  GetPage(name: "/",page: () => const Language(),middlewares: [MyMiddleware()],),
-  //GetPage(name: "/", page: () => ProductDetails()),
+  GetPage(
+    name: "/",
+    page: () => const Language(),
+    middlewares: [MyMiddleware()],
+  ),
+  //GetPage(name: "/", page: () => Cart()),
   // OnBoarding
   GetPage(name: AppRoute.onBoarding, page: () => const OnBoarding()),
   GetPage(
@@ -41,4 +47,9 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: AppRoute.items, page: () => const Items()),
   GetPage(name: AppRoute.productdetails, page: () => const ProductDetails()),
   GetPage(name: AppRoute.myfavroite, page: () => const Myfavroite()),
+  //Setting
+  GetPage(name: AppRoute.setting, page: () => const Settings()),
+
+  //Cart
+  GetPage(name: AppRoute.cart, page: () => const Cart()),
 ];

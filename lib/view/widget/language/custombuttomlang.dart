@@ -13,7 +13,6 @@ class CustomButtomLang extends StatelessWidget {
       width: double.infinity,
       child: MaterialButton(
         onPressed: onPressed,
-
         color: AppColor.primaryColor,
         child: Text(
           textbutton,

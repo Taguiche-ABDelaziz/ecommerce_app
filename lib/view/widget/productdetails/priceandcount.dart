@@ -9,7 +9,9 @@ class PriceAndCountItems extends StatelessWidget {
   const PriceAndCountItems({
     super.key,
     required this.onAdd,
-    required this.onRemove, required this.price, required this.count,
+    required this.onRemove,
+    required this.price,
+    required this.count,
   });
 
   @override
@@ -18,7 +20,7 @@ class PriceAndCountItems extends StatelessWidget {
       children: [
         Row(
           children: [
-            IconButton(onPressed: () {}, icon: Icon(Icons.add)),
+            IconButton(onPressed: onAdd, icon: Icon(Icons.add)),
             Container(
               width: 50,
               alignment: Alignment.center,
@@ -28,7 +30,7 @@ class PriceAndCountItems extends StatelessWidget {
               ),
               child: Text(count, style: TextStyle(fontSize: 20, height: 1.1)),
             ),
-            IconButton(onPressed: () {}, icon: Icon(Icons.remove)),
+            IconButton(onPressed: onRemove, icon: Icon(Icons.remove)),
           ],
         ),
         Spacer(),

@@ -5,7 +5,7 @@ import 'package:ecommerce/linkapi.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class Toppageproductdetails extends GetView<ProductdetailsControllerImp> {
+class Toppageproductdetails extends GetView<ProductDetailsControllerImp> {
   const Toppageproductdetails({super.key});
 
   @override

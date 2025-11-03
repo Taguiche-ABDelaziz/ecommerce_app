@@ -3,7 +3,7 @@ import 'package:ecommerce/core/constant/color.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class SubItemsList extends GetView<ProductdetailsControllerImp> {
+class SubItemsList extends GetView<ProductDetailsControllerImp> {
   const SubItemsList({super.key});
 
   @override

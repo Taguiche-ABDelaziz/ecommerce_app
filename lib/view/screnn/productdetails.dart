@@ -1,5 +1,7 @@
 import 'package:ecommerce/controller/productdetails_controller.dart';
+import 'package:ecommerce/core/class/handlingdataview.dart';
 import 'package:ecommerce/core/constant/color.dart';
+import 'package:ecommerce/core/constant/routes.dart';
 import 'package:ecommerce/view/widget/productdetails/priceandcount.dart';
 import 'package:ecommerce/view/widget/productdetails/subitemslist.dart';
 import 'package:ecommerce/view/widget/productdetails/toppageproductdetails.dart';
@@ -11,8 +13,8 @@ class ProductDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ProductdetailsControllerImp controller = Get.put(
-      ProductdetailsControllerImp(),
+    ProductDetailsControllerImp controller = Get.put(
+      ProductDetailsControllerImp(),
     );
     return Scaffold(
       bottomNavigationBar: Container(
@@ -24,53 +26,64 @@ class ProductDetails extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
           ),
           color: AppColor.secondColor,
-          onPressed: () {},
+          onPressed: () {
+            Get.toNamed(AppRoute.cart);
+          },
           child: Text(
-            "Add To Card",
+            "74".tr,
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
           ),
         ),
       ),
-      body: ListView(
-        children: [
-          Toppageproductdetails(),
-          SizedBox(height: 100),
-          Container(
-            padding: EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "${controller.itemsModel.itemsName}",
-                  style: Theme.of(
-                    context,
-                  ).textTheme.displayLarge!.copyWith(color: AppColor.black),
+      body: GetBuilder<ProductDetailsControllerImp>(
+        builder: (controller) => HandlingDataView(
+          statusRequest: controller.statusRequest,
+          widget: ListView(
+            children: [
+              Toppageproductdetails(),
+              SizedBox(height: 100),
+              Container(
+                padding: EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "${controller.itemsModel.itemsName}",
+                      style: Theme.of(
+                        context,
+                      ).textTheme.displayLarge!.copyWith(color: AppColor.black),
+                    ),
+                    SizedBox(height: 10),
+                    PriceAndCountItems(
+                      onAdd: () {
+                        controller.add();
+                      },
+                      onRemove: () {
+                        controller.remove();
+                      },
+                      price: "${controller.itemsModel.itemsPrice}",
+                      count: "${controller.countitems}",
+                    ),
+                    SizedBox(height: 10),
+                    Text(
+                      "${controller.itemsModel.itemsDesc}",
+                      style: Theme.of(context).textTheme.headlineSmall!,
+                    ),
+                    SizedBox(height: 10),
+                    Text(
+                      "58".tr,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.displayLarge!.copyWith(color: AppColor.black),
+                    ),
+                    SizedBox(height: 10),
+                    SubItemsList(),
+                  ],
                 ),
-                SizedBox(height: 10),
-                PriceAndCountItems(
-                  onAdd: () {},
-                  onRemove: () {},
-                  price: "200",
-                  count: "5",
-                ),
-                SizedBox(height: 10),
-                Text(
-                  "${controller.itemsModel.itemsDesc}",
-                  style: Theme.of(context).textTheme.headlineSmall!,
-                ),
-                SizedBox(height: 10),
-                Text(
-                  "58".tr,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.displayLarge!.copyWith(color: AppColor.black),
-                ),
-                SizedBox(height: 10),
-                SubItemsList(),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

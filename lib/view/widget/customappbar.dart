@@ -39,24 +39,25 @@ class CustomAppBar extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(width: 10),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.grey[200],
-              borderRadius: BorderRadius.circular(20),
-            ),
-            width: 55,
-            height: 68,
-            padding: EdgeInsets.symmetric(vertical: 8),
-            child: IconButton(
-              onPressed: onPressedIcon,
-              icon: Icon(
-                Icons.notifications_active_outlined,
-                size: 30,
-                color: Colors.grey[600],
-              ),
-            ),
-          ),
+          //هنا نحينا ايقونة الاشعارات
+          // SizedBox(width: 10),
+          // Container(
+          //  decoration: BoxDecoration(
+          //    color: Colors.grey[200],
+          //    borderRadius: BorderRadius.circular(20),
+          //  ),
+          //  width: 55,
+          //  height: 68,
+          //  padding: EdgeInsets.symmetric(vertical: 8),
+          //  child: IconButton(
+          //    onPressed: onPressedIcon,
+          //   icon: Icon(
+          //      Icons.notifications_active_outlined,
+          //      size: 30,
+          //      color: Colors.grey[600],
+          //    ),
+          //  ),
+          // ),
           SizedBox(width: 10),
           Container(
             decoration: BoxDecoration(

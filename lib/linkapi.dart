@@ -26,10 +26,15 @@ class AppLink {
   static const String home = "$server/home.php";
   //========= Items ==========
   static const String items = "$server/items/items.php";
-  //========= favorite ==========
+  //========= Favorite ==========
   static const String favoriteAdd = "$server/favorite/add.php";
   static const String favoriteRemove = "$server/favorite/remove.php";
   static const String favoriteView = "$server/favorite/view.php";
   static const String deletefromfavorite =
       "$server/favorite/deletefromfavorite.php";
+  //========= Cart ==========
+  static const String cartview = "$server/cart/view.php";
+  static const String cartadd = "$server/cart/add.php";
+  static const String cartdelete = "$server/cart/delete.php";
+  static const String cartgetcountitems = "$server/cart/getcountitems.php";
 }

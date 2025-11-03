@@ -24,7 +24,8 @@ class HomePage extends StatelessWidget {
             children: [
               CustomAppBar(
                 titleappbar: "52".tr,
-                onPressedIcon: () {},
+                //هنا نحيت ايقونة الاشعارات 
+               // onPressedIcon: () {},
                 onPressedSearch: () {},
                 onPressedIconFavorite: () {
                   Get.toNamed(AppRoute.myfavroite);
