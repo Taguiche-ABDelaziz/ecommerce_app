@@ -18,14 +18,14 @@ class Myfavroite extends StatelessWidget {
         child: GetBuilder<Myfavoritecontroller>(
           builder: (controller) => ListView(
             children: [
-              CustomAppBar(
-                titleappbar: "52".tr,
-                onPressedIcon: () {},
-                onPressedSearch: () {},
-                onPressedIconFavorite: () {
-                  Get.toNamed(AppRoute.myfavroite);
-                },
-              ),
+            //  CustomAppBar(
+            //    titleappbar: "52".tr,
+             //   onPressedIcon: () {},
+           //     onPressedSearch: () {},
+            //    onPressedIconFavorite: () {
+            //      Get.toNamed(AppRoute.myfavroite);
+           //     },
+           //  ),
               HandlingDataView(
                 statusRequest: controller.statusRequest,
                 widget: GridView.builder(

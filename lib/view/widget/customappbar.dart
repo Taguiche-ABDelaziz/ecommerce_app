@@ -5,12 +5,15 @@ class CustomAppBar extends StatelessWidget {
   final void Function()? onPressedIcon;
   final void Function()? onPressedSearch;
   final void Function()? onPressedIconFavorite;
+  final void Function(String)? onChanged;
+  final TextEditingController mycontroller;
   const CustomAppBar({
     super.key,
     required this.titleappbar,
     this.onPressedIcon,
     this.onPressedSearch,
     required this.onPressedIconFavorite,
+    this.onChanged, required this.mycontroller,
   });
 
   @override
@@ -21,6 +24,8 @@ class CustomAppBar extends StatelessWidget {
         children: [
           Expanded(
             child: TextFormField(
+              controller: mycontroller,
+              onChanged: onChanged,
               decoration: InputDecoration(
                 prefixIcon: IconButton(
                   icon: Icon(Icons.search),

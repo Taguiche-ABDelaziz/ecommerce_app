@@ -3,9 +3,11 @@ import 'package:ecommerce/core/constant/routes.dart';
 import 'package:ecommerce/core/function/handlingdatacontroller.dart';
 import 'package:ecommerce/core/services/services.dart';
 import 'package:ecommerce/data/datasource/remote/home_data.dart';
+import 'package:ecommerce/data/model/itemsmodel.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 
-abstract class HomeController extends GetxController {
+abstract class HomeController extends SearchMixController {
   initialData();
   getData();
   goTOItems(List categories, int selectedCategories, String categoryid);
@@ -14,13 +16,9 @@ abstract class HomeController extends GetxController {
 class HomeControllerImp extends HomeController {
   MyServices myServices = Get.find();
 
-  late StatusRequest statusRequest;
-
   //List data = [];
   List categories = [];
   List items = [];
-
-  HomeData homeData = HomeData(Get.find());
 
   String? username;
   String? id;
@@ -35,6 +33,7 @@ class HomeControllerImp extends HomeController {
 
   @override
   void onInit() {
+    search = TextEditingController();
     getData();
     initialData();
     super.onInit();
@@ -68,5 +67,49 @@ class HomeControllerImp extends HomeController {
         "catid": categoryid,
       },
     );
+  }
+
+  goToPageProfuctDetails(itemsModel) {
+    Get.toNamed("productdetails", arguments: {"itemsmodel": itemsModel});
+  }
+}
+
+class SearchMixController extends GetxController {
+  TextEditingController? search;
+  bool isSearch = false;
+  late StatusRequest statusRequest;
+  HomeData homeData = HomeData(Get.find());
+  List<ItemsModel> listdata = [];
+
+  chackSecarch(val) {
+    if (val == "") {
+      statusRequest = StatusRequest.none;
+      isSearch = false;
+    }
+    update();
+  }
+
+  onSearchItems() {
+    isSearch = true;
+    searchData();
+    update();
+  }
+
+  searchData() async {
+    statusRequest = StatusRequest.loading;
+    var response = await homeData.searchData(search!.text);
+    // ignore: avoid_print
+    print("=================== Controller $response");
+    statusRequest = handlingData(response);
+    if (StatusRequest.success == statusRequest) {
+      if (response['status'] == "success") {
+        listdata.clear();
+        List responsedata = response['data'];
+        listdata.addAll(responsedata.map((e) => ItemsModel.fromJson(e)));
+      } else {
+        statusRequest = StatusRequest.failure;
+      }
+    }
+    update();
   }
 }

@@ -12,7 +12,7 @@ class Cart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CartController controller = Get.put(CartController());
+    Get.put(CartController());
     return Scaffold(
       bottomNavigationBar: GetBuilder<CartController>(
         builder: (controller) => CustomBottomNavigationBarCart(
@@ -40,12 +40,14 @@ class Cart extends StatelessWidget {
                     ...List.generate(
                       controller.data.length,
                       (index) => CustomItmesCartListe(
-                        onAdd: () async{
-                         await controller.add(controller.data[index].itemsId!);
+                        onAdd: () async {
+                          await controller.add(controller.data[index].itemsId!);
                           controller.refreshPage();
                         },
-                        onRemove: () async{
-                         await controller.delete(controller.data[index].itemsId!);
+                        onRemove: () async {
+                          await controller.delete(
+                            controller.data[index].itemsId!,
+                          );
                           controller.refreshPage();
                         },
                         imagename: "${controller.data[index].itemsImage}",

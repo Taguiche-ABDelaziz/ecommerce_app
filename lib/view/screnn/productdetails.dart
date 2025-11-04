@@ -13,9 +13,7 @@ class ProductDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ProductDetailsControllerImp controller = Get.put(
-      ProductDetailsControllerImp(),
-    );
+    Get.put(ProductDetailsControllerImp());
     return Scaffold(
       bottomNavigationBar: Container(
         margin: EdgeInsets.symmetric(horizontal: 10, vertical: 10),

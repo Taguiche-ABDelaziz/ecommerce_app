@@ -1,7 +1,9 @@
 import 'package:ecommerce/controller/favorite_controller.dart';
 import 'package:ecommerce/controller/items_controller.dart';
 import 'package:ecommerce/core/class/handlingdataview.dart';
+import 'package:ecommerce/core/constant/routes.dart';
 import 'package:ecommerce/data/model/itemsmodel.dart';
+import 'package:ecommerce/view/screnn/home.dart';
 import 'package:ecommerce/view/widget/customappbar.dart';
 import 'package:ecommerce/view/widget/items/customlistitems.dart';
 import 'package:ecommerce/view/widget/items/listcategoirseitems.dart';
@@ -13,7 +15,7 @@ class Items extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(ItemsControllerImp());
+    ItemsControllerImp controller = Get.put(ItemsControllerImp());
     FavoriteController controllerFav = Get.put(FavoriteController());
     return Scaffold(
       body: Container(
@@ -22,10 +24,17 @@ class Items extends StatelessWidget {
           children: [
             CustomAppBar(
               titleappbar: "52".tr,
-              onPressedIcon: () {},
-              onPressedSearch: () {},
+              //هنا نحيت ايقونة الاشعارات
+              // onPressedIcon: () {},
+              onPressedSearch: () {
+                controller.onSearchItems();
+              },
+              mycontroller: controller.search!,
+              onChanged: (val) {
+                controller.chackSecarch(val);
+              },
               onPressedIconFavorite: () {
-                
+                Get.toNamed(AppRoute.myfavroite);
               },
             ),
             SizedBox(height: 15),
@@ -33,7 +42,7 @@ class Items extends StatelessWidget {
             GetBuilder<ItemsControllerImp>(
               builder: (controller) => HandlingDataView(
                 statusRequest: controller.statusRequest,
-                widget: GridView.builder(
+                widget: !controller.isSearch ? GridView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   itemCount: controller.data.length,
@@ -49,7 +58,7 @@ class Items extends StatelessWidget {
                       itemsModel: ItemsModel.fromJson(controller.data[index]),
                     );
                   },
-                ),
+                ) : ListItemsSearch(listdatamodel: controller.listdata),
               ),
             ),
           ],
