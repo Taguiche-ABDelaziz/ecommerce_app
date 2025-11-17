@@ -4,6 +4,7 @@ class AppImageAsset {
 
   static const String ologo = "$rootimages/logo.png";
   static const String avatar = "$rootimages/avatar.png";
+  static const String saleOne = "$rootimages/sale.png";
   //static const String onjson = "$rootimages/Shopping Bag.json";
 
   static const String onBoardingImageOne = "$rootimages/One.json";

@@ -27,7 +27,6 @@ class ItemsControllerImp extends SearchMixController {
   late StatusRequest statusRequest;
   MyServices myServices = Get.find();
 
-  @override
   void onInit() {
     search = TextEditingController();
     intialData();
@@ -35,7 +34,6 @@ class ItemsControllerImp extends SearchMixController {
     super.onInit();
   }
 
-  @override
   intialData() {
     categories = Get.arguments["categories"];
     selectedCategories = Get.arguments["selectedCategories"];
@@ -43,7 +41,6 @@ class ItemsControllerImp extends SearchMixController {
     // getItems(catid!);
   }
 
-  @override
   changcategories(val, catval) {
     selectedCategories = val;
     catid = catval;
@@ -51,12 +48,14 @@ class ItemsControllerImp extends SearchMixController {
     update();
   }
 
-  @override
   getItems(categoryid) async {
     data.clear();
     statusRequest = StatusRequest.loading;
     //update();
-    var response = await itemsData.getData(categoryid , myServices.sharedPreferences.getString("id")!);
+    var response = await itemsData.getData(
+      categoryid,
+      myServices.sharedPreferences.getString("id")!,
+    );
     statusRequest = handlingData(response);
     if (StatusRequest.success == statusRequest) {
       if (response['status'] == "success") {
@@ -64,14 +63,15 @@ class ItemsControllerImp extends SearchMixController {
         update();
       } else {
         statusRequest = StatusRequest.failure;
+        
       }
     }
 
     update();
   }
 
-  @override
   goToPageProfuctDetails(itemsModel) {
     Get.toNamed("productdetails", arguments: {"itemsmodel": itemsModel});
   }
 }
+   

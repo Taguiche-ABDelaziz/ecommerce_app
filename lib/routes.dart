@@ -1,5 +1,8 @@
 import 'package:ecommerce/core/constant/routes.dart';
 import 'package:ecommerce/core/middleware/mymiddleware.dart';
+import 'package:ecommerce/view/address/add.dart';
+import 'package:ecommerce/view/address/adddetails.dart';
+import 'package:ecommerce/view/address/view.dart';
 import 'package:ecommerce/view/screnn/auth/forgetpassword/forgetpassword.dart';
 import 'package:ecommerce/view/screnn/auth/forgetpassword/resetpassword.dart';
 import 'package:ecommerce/view/screnn/auth/signup.dart';
@@ -49,7 +52,12 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: AppRoute.myfavroite, page: () => const Myfavroite()),
   //Setting
   GetPage(name: AppRoute.setting, page: () => const Settings()),
-
+  GetPage(name: AppRoute.addressview, page: () => const AddressView()),
+  GetPage(name: AppRoute.addressadd, page: () => const AddressAdd()),
   //Cart
   GetPage(name: AppRoute.cart, page: () => const Cart()),
+  GetPage(
+    name: AppRoute.addressAdddetails,
+    page: () => const AddressAdddetails(),
+  ),
 ];

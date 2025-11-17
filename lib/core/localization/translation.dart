@@ -142,7 +142,14 @@ class MyTranslation extends Translations {
       "72": "Product add to Cart",
       "73": "Product removed from Cart",
       "74": "Go To Card",
-
+      "75": "Add new Address",
+      "76": "Please turn on positioning",
+      "77": "Please grant permission to the application.",
+      "78": "The app cannot be used without location services.",
+      "79": "Add Address",
+      "80": "add detalis address",
+      "81": "Add",
+      
     },
   };
 }

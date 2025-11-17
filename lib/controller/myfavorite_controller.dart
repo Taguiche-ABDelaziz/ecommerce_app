@@ -1,11 +1,18 @@
+import 'package:ecommerce/controller/home_controller.dart';
 import 'package:ecommerce/core/class/statusrquest.dart';
 import 'package:ecommerce/core/function/handlingdatacontroller.dart';
 import 'package:ecommerce/core/services/services.dart';
 import 'package:ecommerce/data/datasource/remote/myfavoirte_data.dart';
 import 'package:ecommerce/data/model/myfavroite.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class Myfavoritecontroller extends GetxController {
+abstract class Myfavoritecontroller extends GetxController {
+  getData();
+  deletFromFavorite(String favoriteid);
+}
+
+class MyfavoritecontrollerImp extends SearchMixController {
   MyFavoirteData myFavoirteData = MyFavoirteData(Get.find());
 
   List<MyFavoriteModel> data = [];
@@ -45,6 +52,7 @@ class Myfavoritecontroller extends GetxController {
 
   @override
   void onInit() {
+    search = TextEditingController();
     getData();
     super.onInit();
   }

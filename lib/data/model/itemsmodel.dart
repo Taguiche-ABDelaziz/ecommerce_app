@@ -17,6 +17,7 @@ class ItemsModel {
   String? categoresImage;
   String? categoresDatetime;
   String? favorite;
+  String? itemsPriceDisount;
 
   ItemsModel({
     this.itemsId,
@@ -37,6 +38,7 @@ class ItemsModel {
     this.categoresImage,
     this.categoresDatetime,
     this.favorite,
+    this.itemsPriceDisount,
   });
 
   ItemsModel.fromJson(Map<String, dynamic> json) {
@@ -58,6 +60,7 @@ class ItemsModel {
     categoresImage = json['categores_image'];
     categoresDatetime = json['categores_datetime'];
     favorite = json['favorite'];
+    itemsPriceDisount = json['itemspricedisount'];
   }
 
   Map<String, dynamic> toJson() {
@@ -80,6 +83,7 @@ class ItemsModel {
     data['categores_image'] = this.categoresImage;
     data['categores_datetime'] = this.categoresDatetime;
     data['favorite'] = this.favorite;
+    data['itemspricedisount'] = this.itemsPriceDisount;
     return data;
   }
 }

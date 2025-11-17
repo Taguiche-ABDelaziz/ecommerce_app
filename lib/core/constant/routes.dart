@@ -18,4 +18,8 @@ class AppRoute {
   static const String setting = "/setting";
   //Cart
   static const String cart = "/cart";
+  // Address
+  static const String addressview = "/addressview";
+  static const String addressadd = "/addressaddd";
+  static const String addressAdddetails = "/AddressAdddetails";
 }

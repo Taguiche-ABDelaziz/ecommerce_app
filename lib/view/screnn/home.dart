@@ -23,6 +23,9 @@ class HomePage extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 15),
         child: ListView(
           children: [
+
+
+            
             CustomAppBar(
               titleappbar: "52".tr,
               //هنا نحيت ايقونة الاشعارات

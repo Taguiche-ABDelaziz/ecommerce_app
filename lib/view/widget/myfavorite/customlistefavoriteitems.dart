@@ -7,7 +7,7 @@ import 'package:ecommerce/linkapi.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CustomListFavoirteItems extends GetView<Myfavoritecontroller> {
+class CustomListFavoirteItems extends GetView<MyfavoritecontrollerImp> {
   final MyFavoriteModel myFavoriteModel;
 
   const CustomListFavoirteItems({super.key, required this.myFavoriteModel});

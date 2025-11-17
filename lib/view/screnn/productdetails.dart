@@ -59,7 +59,7 @@ class ProductDetails extends StatelessWidget {
                       onRemove: () {
                         controller.remove();
                       },
-                      price: "${controller.itemsModel.itemsPrice}",
+                      price: "${controller.itemsModel.itemsPriceDisount}",
                       count: "${controller.countitems}",
                     ),
                     SizedBox(height: 10),

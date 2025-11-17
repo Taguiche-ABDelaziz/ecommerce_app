@@ -1,6 +1,7 @@
 import 'package:ecommerce/controller/settings_controller.dart';
 import 'package:ecommerce/core/constant/color.dart';
 import 'package:ecommerce/core/constant/imageasset.dart';
+import 'package:ecommerce/core/constant/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -48,7 +49,9 @@ class Settings extends StatelessWidget {
                   ),
                   Divider(),
                   ListTile(
-                    onTap: () {},
+                    onTap: () {
+                      Get.toNamed(AppRoute.addressview);
+                    },
                     title: Text("63".tr),
                     trailing: Icon(Icons.location_city_outlined),
                   ),
