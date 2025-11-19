@@ -11,6 +11,7 @@ import 'package:ecommerce/view/screnn/auth/success_signup.dart';
 import 'package:ecommerce/view/screnn/auth/forgetpassword/verifycode.dart';
 import 'package:ecommerce/view/screnn/auth/verifycodesignup.dart';
 import 'package:ecommerce/view/screnn/cart.dart';
+import 'package:ecommerce/view/screnn/checkout.dart';
 import 'package:ecommerce/view/screnn/homescrenn.dart';
 import 'package:ecommerce/view/screnn/items.dart';
 import 'package:ecommerce/view/screnn/language.dart';
@@ -60,4 +61,6 @@ List<GetPage<dynamic>>? routes = [
     name: AppRoute.addressAdddetails,
     page: () => const AddressAdddetails(),
   ),
+  // Checkout
+  GetPage(name: AppRoute.checkout, page: () => const Checkout()),
 ];

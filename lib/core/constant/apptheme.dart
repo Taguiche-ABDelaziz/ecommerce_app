@@ -4,9 +4,20 @@ import 'package:flutter/material.dart';
 ThemeData themeEnglish = ThemeData(
   fontFamily: "PlayfairDisplay",
   floatingActionButtonTheme: FloatingActionButtonThemeData(
-    backgroundColor: AppColor.primaryColor,
+    backgroundColor: AppColor.grey,
   ),
-  appBarTheme: AppBarTheme(color: AppColor.primaryColor),
+  appBarTheme: AppBarTheme(
+    //color: AppColor.primaryColor,
+    centerTitle: true,
+    elevation: 0,
+    iconTheme: IconThemeData(color: AppColor.primaryColor),
+    titleTextStyle: TextStyle(
+      fontSize: 25,
+      fontWeight: FontWeight.bold,
+      color: AppColor.grey,
+    ),
+    //backgroundColor: AppColor.backgroundcolor,
+  ),
   textTheme: TextTheme(
     displayLarge: TextStyle(
       fontWeight: FontWeight.bold,
@@ -39,4 +50,17 @@ ThemeData themeArebic = ThemeData(
     bodyLarge: TextStyle(height: 2, color: AppColor.grey, fontSize: 15),
   ),
   primarySwatch: Colors.blue,
-);
+  appBarTheme: AppBarTheme(
+    //color: AppColor.primaryColor,
+    centerTitle: true,
+    elevation: 0,
+    iconTheme: IconThemeData(color: AppColor.primaryColor),
+    titleTextStyle: TextStyle(
+      fontSize: 25,
+      fontWeight: FontWeight.bold,
+      color: AppColor.grey,
+    ),
+    //backgroundColor: AppColor.backgroundcolor,
+  ),
+)
+;

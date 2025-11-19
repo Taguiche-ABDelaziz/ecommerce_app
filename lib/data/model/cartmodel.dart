@@ -1,5 +1,5 @@
 class CartModel {
-  String? itmesprice;
+  String? itemsprice;
   String? countitems;
   String? cartId;
   String? cartUsersid;
@@ -18,7 +18,7 @@ class CartModel {
   String? itemsCategories;
 
   CartModel({
-    this.itmesprice,
+    this.itemsprice,
     this.countitems,
     this.cartId,
     this.cartUsersid,
@@ -38,7 +38,7 @@ class CartModel {
   });
 
   CartModel.fromJson(Map<String, dynamic> json) {
-    itmesprice = json['itmesprice'];
+    itemsprice = json['itemsprice'];
     countitems = json['countitems'];
     cartId = json['cart_id'];
     cartUsersid = json['cart_usersid'];
@@ -59,7 +59,7 @@ class CartModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['itmesprice'] = this.itmesprice;
+    data['itemsprice'] = this.itemsprice;
     data['countitems'] = this.countitems;
     data['cart_id'] = this.cartId;
     data['cart_usersid'] = this.cartUsersid;

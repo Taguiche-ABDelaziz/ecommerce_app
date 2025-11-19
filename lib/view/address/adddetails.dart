@@ -22,8 +22,8 @@ class AddressAdddetails extends StatelessWidget {
             widget: ListView(
               children: [
                 CustomTextFormAuth(
-                  hintText: "city",
-                  labeltext: "city",
+                  hintText: "82".tr,
+                  labeltext: "82".tr,
                   iconData: Icons.location_city,
                   mycontroller: controller.cite,
                   valid: (val) {},
@@ -31,8 +31,8 @@ class AddressAdddetails extends StatelessWidget {
                   obscureText: false,
                 ),
                 CustomTextFormAuth(
-                  hintText: "street",
-                  labeltext: "street",
+                  hintText: "83".tr,
+                  labeltext: "83".tr,
                   iconData: Icons.streetview,
                   mycontroller: controller.street,
                   valid: (val) {},
@@ -40,8 +40,8 @@ class AddressAdddetails extends StatelessWidget {
                   obscureText: false,
                 ),
                 CustomTextFormAuth(
-                  hintText: "name",
-                  labeltext: "name",
+                  hintText: "84".tr,
+                  labeltext: "84".tr,
                   iconData: Icons.location_city,
                   mycontroller: controller.name,
                   valid: (val) {},

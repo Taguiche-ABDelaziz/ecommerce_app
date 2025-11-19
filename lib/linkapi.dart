@@ -43,4 +43,6 @@ class AppLink {
   static const String addressAdd = "$server/address/add.php";
   static const String addressDelete = "$server/address/delete.php";
   static const String addressEdit = "$server/address/edit.php";
+  //========= Coupon ========
+  static const String checkCoupon = "$server/coupon/checkcoupon.php";
 }

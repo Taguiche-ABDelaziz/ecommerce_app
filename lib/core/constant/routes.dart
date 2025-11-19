@@ -22,4 +22,6 @@ class AppRoute {
   static const String addressview = "/addressview";
   static const String addressadd = "/addressaddd";
   static const String addressAdddetails = "/AddressAdddetails";
+  // Checkout
+  static const String checkout = "/Checkout";
 }
